@@ -1,0 +1,109 @@
+/* Global */
+:root {
+  --bg1: #1f1c2c;
+  --bg2: #928dab;
+  --glass: rgba(255,255,255,0.08);
+  --accent: #1e90ff;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+
+body {
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  height: 100vh;
+}
+
+/* Calculator card */
+.calculator {
+  width: 340px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* Display */
+.display {
+  background: rgba(0,0,0,0.85);
+  color: #0f0;
+  font-size: 2em;
+  text-align: right;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  max-height: 120px;
+  overflow-y: auto;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 14px;
+  font-size: 1.05em;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease;
+  user-select: none;
+}
+
+button:hover { background: rgba(255,255,255,0.22); }
+button:active { transform: scale(0.97); outline: none; }
+
+/* Special buttons */
+.operator { background: #ff9f43; color: #111; }
+.equal { background: #2ecc71; color: #fff; grid-column: span 2; }
+.clear { background: #e74c3c; color: #fff; }
+.zero { grid-column: span 2; }
+
+/* Install button styles (default hidden) */
+#installBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* Show button in browser mode */
+@media all and (display-mode: browser) {
+  #installBtn { display: block; }
+}
+
+/* Ensure hidden in PWA modes */
+@media all and (display-mode: standalone),
+       all and (display-mode: fullscreen),
+       all and (display-mode: minimal-ui) {
+  #installBtn { display: none !important; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 420px) {
+  .calculator { width: 94%; padding: 14px; }
+  .display { font-size: 1.6rem; padding: 16px; }
+  button { padding: 12px; font-size: 1rem; }
+}

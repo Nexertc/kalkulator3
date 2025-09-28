@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Super Ringan</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#1e90ff" />
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="calculator" role="application" aria-label="Kalkulator">
+    <div class="display" id="display" role="status" aria-live="polite">0</div>
+
+    <div class="buttons" role="group" aria-label="Tombol kalkulator">
+      <button class="clear" onclick="clearDisplay()" aria-label="Clear">C</button>
+      <button onclick="backspace()" aria-label="Backspace">⌫</button>
+      <button onclick="percent()" aria-label="Persen">%</button>
+      <button onclick="sqrt()" aria-label="Akar">√</button>
+      <button class="operator" onclick="appendValue('÷')" aria-label="Bagi">÷</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="power()" aria-label="Pangkat dua">x²</button>
+      <button class="operator" onclick="appendValue('×')" aria-label="Kali">×</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="toggleSign()" aria-label="Ubah tanda">±</button>
+      <button class="operator" onclick="appendValue('-')" aria-label="Kurang">−</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="operator" onclick="appendValue('+')" aria-label="Tambah">+</button>
+
+      <button onclick="appendValue('0')" class="zero">0</button>
+      <button class="equal" onclick="calculateResult()" aria-label="Sama dengan">=</button>
+    </div>
+  </main>
+
+  <button id="installBtn" aria-hidden="true">Install Aplikasi</button>
+
+  <!-- register service worker + app script -->
+  <script src="/register-sw.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
